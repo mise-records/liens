@@ -79,9 +79,9 @@ src="https://www.facebook.com/tr?id=2218798865338078&ev=PageView&noscript=1"></n
   <p class="artiste">Sunthy</p>
 
   <nav class="liens">
-    <a class="principal" data-plateforme="Spotify" href="https://open.spotify.com/album/2ojEGlElxRUDGc8vyJLa2Z">Spotify <span class="cta">Écouter</span></a>
+    <a class="principal" data-plateforme="Spotify" href="https://open.spotify.com/track/310oDKjl7MGSRAQ4oahv6C">Spotify <span class="cta">Écouter</span></a>
     <a data-plateforme="Apple" href="https://music.apple.com/ca/song/danse-macabre/6831796222">Apple Music <span class="cta">Écouter</span></a>
-    <a data-plateforme="Deezer" href="https://www.deezer.com/fr/album/1140698101">Deezer <span class="cta">Écouter</span></a>
+    <a data-plateforme="Deezer" href="https://www.deezer.com/track/4397410691">Deezer <span class="cta">Écouter</span></a>
     <a data-plateforme="YouTube" href="https://www.youtube.com/watch?v=YFBMKj0RmI4">YouTube <span class="cta">Regarder</span></a>
   </nav>
 
@@ -113,8 +113,27 @@ src="https://www.facebook.com/tr?id=2218798865338078&ev=PageView&noscript=1"></n
 
   // Ordinateur : liens qui ouvrent l'app de bureau si elle est installée
   var appBureau = {
-    Spotify: 'spotify:album:2ojEGlElxRUDGc8vyJLa2Z'
+    Spotify: 'spotify:track:310oDKjl7MGSRAQ4oahv6C'
   };
+
+  // Android : lien intent:// qui ouvre directement l'app, sinon retombe sur le web
+  var appAndroid = {
+    Spotify: 'com.spotify.music',
+    Apple: 'com.apple.android.music',
+    Deezer: 'deezer.android.app',
+    YouTube: 'com.google.android.youtube'
+  };
+  if (/Android/i.test(navigator.userAgent)) {
+    document.querySelectorAll('.liens a').forEach(function (a) {
+      var pkg = appAndroid[a.dataset.plateforme];
+      if (!pkg) return;
+      var web = a.href;
+      var u = new URL(web);
+      a.href = 'intent://' + u.host + u.pathname + u.search +
+        '#Intent;scheme=https;package=' + pkg +
+        ';S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+    });
+  }
 
   document.querySelectorAll('.liens a').forEach(function (a) {
     // Part dès que le doigt touche le bouton, avant l'ouverture de l'app
