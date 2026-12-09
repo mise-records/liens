@@ -26,82 +26,132 @@ src="https://www.facebook.com/tr?id=2218798865338078&ev=PageView&noscript=1"></n
 
 <style>
   :root{
-    --rouge:#CE2027; --rouge2:#9B1C21; --rouge-sombre:#621017;
+    --rouge:#CE2027; --rouge2:#9B1C21; --rouge-sombre:#621017; --rouge-nuit:#2E0B0F;
     --noir:#0B0B0C; --creme:#FFFDF0;
+    --bord:rgba(255,253,240,.10); --carte:rgba(11,11,12,.66);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
+  html,body{min-height:100%}
   body{
     background:var(--noir); color:var(--creme);
     font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
-    display:flex; align-items:center; justify-content:center;
-    min-height:100vh; overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    display:flex; justify-content:center; min-height:100vh; overflow-x:hidden;
   }
   .fond{
-    position:fixed; inset:-40px; z-index:0;
+    position:fixed; inset:-60px; z-index:0;
     background:url(https://i.scdn.co/image/ab67616d0000b273cfe8af45ed257d1340f1230e) center/cover no-repeat;
-    filter:blur(40px) brightness(.35) saturate(1.3);
+    filter:blur(50px) brightness(.32) saturate(1.4);
   }
-  main{
-    position:relative; z-index:1; width:100%; max-width:420px;
-    padding:32px 20px 24px; text-align:center;
-  }
+  .fond::after{content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(11,11,12,0) 0%, rgba(11,11,12,.55) 55%, var(--noir) 100%)}
+  main{position:relative; z-index:1; width:100%; max-width:420px; padding:28px 20px 32px}
+
+  /* En-tête */
   .pochette{
     width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; display:block;
-    border-radius:6px; box-shadow:0 24px 60px rgba(0,0,0,.6);
+    border-radius:10px; box-shadow:0 28px 70px rgba(0,0,0,.7), 0 0 0 1px var(--bord);
   }
-  h1{font-size:28px; font-weight:800; letter-spacing:.5px; margin-top:22px}
-  .artiste{font-size:16px; opacity:.75; margin-top:4px; letter-spacing:2px; text-transform:uppercase}
-  .liens{margin-top:26px; display:flex; flex-direction:column; gap:10px}
-  .liens a{
-    display:flex; align-items:center; justify-content:space-between;
-    padding:15px 18px; border-radius:6px; text-decoration:none;
-    color:var(--creme); background:rgba(11,11,12,.72);
-    border:1px solid rgba(255,253,240,.12);
-    font-size:16px; font-weight:600;
-    transition:background .15s, border-color .15s, transform .1s;
+  .entete{text-align:center; margin-top:22px}
+  .badge{display:inline-block; font-size:10px; font-weight:800; letter-spacing:2.5px; text-transform:uppercase;
+    color:var(--creme); background:var(--rouge); padding:5px 10px; border-radius:3px}
+  h1{font-size:34px; line-height:1.05; font-weight:800; letter-spacing:-.5px; margin-top:12px}
+  .artiste{font-size:14px; font-weight:600; letter-spacing:3px; text-transform:uppercase; opacity:.7; margin-top:8px}
+
+  /* Icônes de marque (Simple Icons, CC0), colorées en crème via masque */
+  .ico{width:22px; height:22px; flex:none; background:currentColor;
+    -webkit-mask:var(--i) center/contain no-repeat; mask:var(--i) center/contain no-repeat}
+
+  /* Bouton principal */
+  .principal{
+    margin-top:24px; display:flex; align-items:center; justify-content:center; gap:12px;
+    height:58px; border-radius:10px; text-decoration:none;
+    background:var(--rouge); color:var(--creme); font-size:17px; font-weight:800; letter-spacing:.2px;
+    box-shadow:0 10px 30px rgba(206,32,39,.35);
+    transition:transform .1s, background .15s;
   }
-  .liens a:hover{border-color:var(--rouge); background:rgba(46,11,15,.85)}
-  .liens a:active{transform:scale(.98)}
-  .liens a .cta{
-    font-size:13px; font-weight:700; letter-spacing:1px; text-transform:uppercase;
-    background:var(--rouge); padding:7px 12px; border-radius:4px;
+  .principal .ico{width:26px; height:26px}
+  .principal:hover{background:#d8282f}
+  .principal:active{transform:scale(.98)}
+
+  /* Autres plateformes */
+  .plateformes{margin-top:12px; border-radius:10px; overflow:hidden;
+    background:var(--carte); border:1px solid var(--bord); backdrop-filter:blur(8px)}
+  .plateformes a{
+    display:flex; align-items:center; gap:14px; padding:15px 16px;
+    color:var(--creme); text-decoration:none; font-size:16px; font-weight:600;
+    transition:background .15s;
   }
-  .liens a.principal{border-color:var(--rouge); background:rgba(98,16,23,.6)}
-  .suivre{margin-top:26px}
-  .suivre h2{font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; opacity:.6; margin-bottom:10px}
-  .reseaux{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .plateformes a + a{border-top:1px solid var(--bord)}
+  .plateformes a:hover{background:rgba(46,11,15,.8)}
+  .plateformes .nom{flex:1}
+  .plateformes .action{font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; opacity:.55}
+
+  /* Suivre */
+  .suivre{margin-top:30px; text-align:center}
+  .suivre h2{font-size:11px; font-weight:800; letter-spacing:3px; text-transform:uppercase; opacity:.55}
+  .suivre-spotify{
+    margin-top:12px; display:flex; align-items:center; justify-content:center; gap:10px;
+    height:48px; border-radius:24px; text-decoration:none;
+    color:var(--creme); font-size:15px; font-weight:700;
+    border:1.5px solid rgba(255,253,240,.35); transition:border-color .15s, background .15s;
+  }
+  .suivre-spotify:hover{border-color:var(--rouge); background:rgba(46,11,15,.6)}
+  .reseaux{margin-top:14px; display:flex; justify-content:center; gap:12px}
   .reseaux a{
-    display:block; padding:11px 8px; border-radius:6px; text-decoration:none;
-    color:var(--creme); font-size:14px; font-weight:600;
-    background:rgba(11,11,12,.55); border:1px solid rgba(255,253,240,.12);
-    transition:border-color .15s, background .15s;
+    width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    color:var(--creme); background:var(--carte); border:1px solid var(--bord);
+    transition:border-color .15s, background .15s, transform .1s;
   }
-  .reseaux a:hover{border-color:var(--rouge); background:rgba(46,11,15,.85)}
-  footer{margin-top:28px; font-size:11px; letter-spacing:3px; opacity:.45; text-transform:uppercase}
+  .reseaux a:hover{border-color:var(--rouge); background:var(--rouge-nuit)}
+  .reseaux a:active{transform:scale(.94)}
+  .reseaux .ico{width:20px; height:20px}
+
+  footer{margin-top:34px; text-align:center; font-size:10px; letter-spacing:3px; opacity:.4; text-transform:uppercase}
 </style>
 </head>
 <body>
 <div class="fond" aria-hidden="true"></div>
 <main>
   <img class="pochette" src="https://i.scdn.co/image/ab67616d0000b273cfe8af45ed257d1340f1230e" alt="Pochette de Danse Macabre de Sunthy" width="640" height="640">
-  <h1>Danse Macabre</h1>
-  <p class="artiste">Sunthy</p>
 
-  <nav class="liens">
-    <a class="principal" data-plateforme="Spotify" href="https://open.spotify.com/track/310oDKjl7MGSRAQ4oahv6C?go=1">Spotify <span class="cta">Écouter</span></a>
-    <a data-plateforme="Apple" href="https://music.apple.com/ca/song/danse-macabre/6831796222">Apple Music <span class="cta">Écouter</span></a>
-    <a data-plateforme="Deezer" href="https://www.deezer.com/track/4397410691">Deezer <span class="cta">Écouter</span></a>
-    <a data-plateforme="YouTube" href="https://www.youtube.com/watch?v=YFBMKj0RmI4">YouTube <span class="cta">Regarder</span></a>
+  <header class="entete">
+    <span class="badge">Nouveau single</span>
+    <h1>Danse Macabre</h1>
+    <p class="artiste">Sunthy</p>
+  </header>
+
+  <a class="principal" data-plateforme="Spotify" href="https://open.spotify.com/track/310oDKjl7MGSRAQ4oahv6C?go=1">
+    <span class="ico" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/spotify.svg)"></span>
+    Écouter sur Spotify
+  </a>
+
+  <nav class="plateformes" aria-label="Autres plateformes">
+    <a data-plateforme="Apple" href="https://music.apple.com/ca/song/danse-macabre/6831796222">
+      <span class="ico" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/applemusic.svg)"></span>
+      <span class="nom">Apple Music</span><span class="action">Écouter</span>
+    </a>
+    <a data-plateforme="Deezer" href="https://www.deezer.com/track/4397410691">
+      <span class="ico" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@9/icons/deezer.svg)"></span>
+      <span class="nom">Deezer</span><span class="action">Écouter</span>
+    </a>
+    <a data-plateforme="YouTube" href="https://www.youtube.com/watch?v=YFBMKj0RmI4">
+      <span class="ico" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/youtube.svg)"></span>
+      <span class="nom">YouTube</span><span class="action">Regarder</span>
+    </a>
   </nav>
 
   <section class="suivre">
     <h2>Suivre Sunthy</h2>
-    <nav class="reseaux">
-      <a data-reseau="Instagram" href="https://instagram.com/_sunthy_">Instagram</a>
-      <a data-reseau="TikTok" href="https://tiktok.com/@__sunthy__">TikTok</a>
-      <a data-reseau="YouTube" href="https://youtube.com/@sunthy_Off">YouTube</a>
-      <a data-reseau="Facebook" href="https://facebook.com/sunthy.musique">Facebook</a>
+    <a class="suivre-spotify" data-plateforme="SuivreSpotify" href="https://open.spotify.com/artist/3AqX1zChsdRIrlVHgO7ogS">
+      <span class="ico" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/spotify.svg)"></span>
+      Suivre sur Spotify
+    </a>
+    <nav class="reseaux" aria-label="Réseaux sociaux">
+      <a data-reseau="Instagram" href="https://instagram.com/_sunthy_" aria-label="Instagram"><span class="ico" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/instagram.svg)"></span></a>
+      <a data-reseau="TikTok" href="https://tiktok.com/@__sunthy__" aria-label="TikTok"><span class="ico" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/tiktok.svg)"></span></a>
+      <a data-reseau="YouTube" href="https://youtube.com/@sunthy_Off" aria-label="YouTube"><span class="ico" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/youtube.svg)"></span></a>
+      <a data-reseau="Facebook" href="https://facebook.com/sunthy.musique" aria-label="Facebook"><span class="ico" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/facebook.svg)"></span></a>
     </nav>
   </section>
 
@@ -114,9 +164,12 @@ src="https://www.facebook.com/tr?id=2218798865338078&ev=PageView&noscript=1"></n
   var source = p.get('utm_source') || p.get('src') || 'direct';
   var contenu = p.get('utm_content') || '';
 
-  // Mobile : on laisse le lien natif s'ouvrir (sinon l'app Spotify/Apple/Deezer/YouTube ne prend pas le relais)
-  var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-               (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+  var ua = navigator.userAgent;
+  var mobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua));
+  var android = /Android/i.test(ua);
+  var integreAndroid = android && /Instagram|FBAN|FBAV|FB_IAB/i.test(ua);
+
+  var boutons = document.querySelectorAll('a[data-plateforme]');
 
   function envoyer(a) {
     if (a.dataset.envoye) return;
@@ -124,50 +177,49 @@ src="https://www.facebook.com/tr?id=2218798865338078&ev=PageView&noscript=1"></n
     setTimeout(function () { delete a.dataset.envoye; }, 2000);
     var plateforme = a.dataset.plateforme;
     try {
-      // Un événement par plateforme : Clic_Spotify, Clic_Apple, Clic_Deezer, Clic_YouTube
+      // Clic_Spotify, Clic_Apple, Clic_Deezer, Clic_YouTube, Clic_SuivreSpotify
       fbq('trackCustom', 'Clic_' + plateforme, { source: source, contenu: contenu });
-      // Événement global pour compter tous les clics sortants
-      fbq('trackCustom', 'Clic_Sortant', { plateforme: plateforme, source: source, contenu: contenu });
+      if (plateforme !== 'SuivreSpotify') {
+        fbq('trackCustom', 'Clic_Sortant', { plateforme: plateforme, source: source, contenu: contenu });
+      }
     } catch (err) {}
   }
 
-  // Ordinateur : liens qui ouvrent l'app de bureau si elle est installée
+  // Ordinateur : ouvre l'app de bureau si elle est installée
   var appBureau = {
-    Spotify: 'spotify:track:310oDKjl7MGSRAQ4oahv6C'
+    Spotify: 'spotify:track:310oDKjl7MGSRAQ4oahv6C',
+    SuivreSpotify: 'spotify:artist:3AqX1zChsdRIrlVHgO7ogS'
   };
-
-  // Android : lien intent:// qui ouvre directement l'app, sinon retombe sur le web
+  // Android (navigateur) : intent:// vers l'app, retour web si absente
   var appAndroid = {
     Spotify: 'com.spotify.music',
+    SuivreSpotify: 'com.spotify.music',
     Apple: 'com.apple.android.music',
     Deezer: 'deezer.android.app',
     YouTube: 'com.google.android.youtube'
   };
-  // Navigateur intégré Instagram / Facebook sur ANDROID (DM, bio, pubs) : liens web et intent:// bloqués.
-  // Sur iPhone, le lien https normal ouvre déjà l'app : on n'y touche pas.
-  var android = /Android/i.test(navigator.userAgent);
-  var integreAndroid = android && /Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent);
+  // Android dans Instagram / Facebook : intent:// bloqué, on passe par le schéma de l'app
   var schemaApp = {
     Spotify: 'spotify:track:310oDKjl7MGSRAQ4oahv6C',
+    SuivreSpotify: 'spotify:artist:3AqX1zChsdRIrlVHgO7ogS',
     YouTube: 'vnd.youtube:YFBMKj0RmI4',
     Deezer: 'deezer://www.deezer.com/track/4397410691'
   };
 
   if (integreAndroid) {
-    document.querySelectorAll('.liens a').forEach(function (a) {
+    boutons.forEach(function (a) {
       var app = schemaApp[a.dataset.plateforme];
       if (!app) return;
       a.dataset.web = a.href;
       a.href = app;
       a.addEventListener('click', function () {
-        // Si l'app ne s'ouvre pas, on retombe sur le web
         var parti = false;
         document.addEventListener('visibilitychange', function () { if (document.hidden) parti = true; });
         setTimeout(function () { if (!parti && !document.hidden) location.href = a.dataset.web; }, 2500);
       });
     });
   } else if (android) {
-    document.querySelectorAll('.liens a').forEach(function (a) {
+    boutons.forEach(function (a) {
       var pkg = appAndroid[a.dataset.plateforme];
       if (!pkg) return;
       var web = a.href;
@@ -178,8 +230,7 @@ src="https://www.facebook.com/tr?id=2218798865338078&ev=PageView&noscript=1"></n
     });
   }
 
-  document.querySelectorAll('.liens a').forEach(function (a) {
-    // Part dès que le doigt touche le bouton, avant l'ouverture de l'app
+  boutons.forEach(function (a) {
     a.addEventListener('pointerdown', function () { envoyer(a); });
     a.addEventListener('click', function (e) {
       envoyer(a);
@@ -189,11 +240,9 @@ src="https://www.facebook.com/tr?id=2218798865338078&ev=PageView&noscript=1"></n
       var url = a.href;
       var app = appBureau[a.dataset.plateforme];
       if (!app) {
-        // Pas d'app de bureau : laisse ~350 ms au pixel puis ouvre le web
         setTimeout(function () { location.href = url; }, 350);
         return;
       }
-      // Essaie l'app ; si la page garde le focus après 3 s, l'app n'est pas là : on ouvre le web
       var appOuverte = false;
       function marquer() { appOuverte = true; }
       window.addEventListener('blur', marquer);
@@ -207,7 +256,7 @@ src="https://www.facebook.com/tr?id=2218798865338078&ev=PageView&noscript=1"></n
     });
   });
 
-  // Réseaux : un événement par clic (Clic_Reseau, paramètre reseau)
+  // Réseaux : Clic_Reseau (paramètre reseau)
   document.querySelectorAll('.reseaux a').forEach(function (a) {
     a.addEventListener('pointerdown', function () {
       if (a.dataset.envoye) return;
