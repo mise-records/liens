@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunthy - Danse Macabre</title>
+<meta name="description" content="Écoute Danse Macabre de Sunthy sur ta plateforme.">
+<meta property="og:title" content="Sunthy - Danse Macabre">
+<meta property="og:description" content="Disponible maintenant.">
+<meta property="og:image" content="https://i.scdn.co/image/ab67616d0000b273cfe8af45ed257d1340f1230e">
+<meta property="og:type" content="music.song">
+<meta name="theme-color" content="#0B0B0C">
+
+<!-- Meta Pixel MISE Records -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2218798865338078');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=2218798865338078&ev=PageView&noscript=1"></noscript>
+
+<style>
+  :root{
+    --rouge:#CE2027; --rouge2:#9B1C21; --rouge-sombre:#621017;
+    --noir:#0B0B0C; --creme:#FFFDF0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--noir); color:var(--creme);
+    font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    display:flex; align-items:center; justify-content:center;
+    min-height:100vh; overflow-x:hidden;
+  }
+  .fond{
+    position:fixed; inset:-40px; z-index:0;
+    background:url(https://i.scdn.co/image/ab67616d0000b273cfe8af45ed257d1340f1230e) center/cover no-repeat;
+    filter:blur(40px) brightness(.35) saturate(1.3);
+  }
+  main{
+    position:relative; z-index:1; width:100%; max-width:420px;
+    padding:32px 20px 24px; text-align:center;
+  }
+  .pochette{
+    width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; display:block;
+    border-radius:6px; box-shadow:0 24px 60px rgba(0,0,0,.6);
+  }
+  h1{font-size:28px; font-weight:800; letter-spacing:.5px; margin-top:22px}
+  .artiste{font-size:16px; opacity:.75; margin-top:4px; letter-spacing:2px; text-transform:uppercase}
+  .liens{margin-top:26px; display:flex; flex-direction:column; gap:10px}
+  .liens a{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:15px 18px; border-radius:6px; text-decoration:none;
+    color:var(--creme); background:rgba(11,11,12,.72);
+    border:1px solid rgba(255,253,240,.12);
+    font-size:16px; font-weight:600;
+    transition:background .15s, border-color .15s, transform .1s;
+  }
+  .liens a:hover{border-color:var(--rouge); background:rgba(46,11,15,.85)}
+  .liens a:active{transform:scale(.98)}
+  .liens a .cta{
+    font-size:13px; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+    background:var(--rouge); padding:7px 12px; border-radius:4px;
+  }
+  .liens a.principal{border-color:var(--rouge); background:rgba(98,16,23,.6)}
+  footer{margin-top:28px; font-size:11px; letter-spacing:3px; opacity:.45; text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="fond" aria-hidden="true"></div>
+<main>
+  <img class="pochette" src="https://i.scdn.co/image/ab67616d0000b273cfe8af45ed257d1340f1230e" alt="Pochette de Danse Macabre de Sunthy" width="640" height="640">
+  <h1>Danse Macabre</h1>
+  <p class="artiste">Sunthy</p>
+
+  <nav class="liens">
+    <a class="principal" data-plateforme="Spotify" href="https://open.spotify.com/album/2ojEGlElxRUDGc8vyJLa2Z">Spotify <span class="cta">Écouter</span></a>
+    <a data-plateforme="Apple" href="https://music.apple.com/ca/song/danse-macabre/6831796222">Apple Music <span class="cta">Écouter</span></a>
+    <a data-plateforme="Deezer" href="https://www.deezer.com/fr/album/1140698101">Deezer <span class="cta">Écouter</span></a>
+    <a data-plateforme="YouTube" href="https://www.youtube.com/watch?v=YFBMKj0RmI4">YouTube <span class="cta">Regarder</span></a>
+  </nav>
+
+  <footer>MISÉ Records</footer>
+</main>
+
+<script>
+  // Source de la visite (?utm_source=meta&utm_content=creatif_a, ou ?src=bio_ig)
+  var p = new URLSearchParams(location.search);
+  var source = p.get('utm_source') || p.get('src') || 'direct';
+  var contenu = p.get('utm_content') || '';
+
+  document.querySelectorAll('.liens a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var plateforme = a.dataset.plateforme;
+      var url = a.href;
+      try {
+        // Un événement par plateforme : Clic_Spotify, Clic_Apple, Clic_Deezer, Clic_YouTube
+        fbq('trackCustom', 'Clic_' + plateforme, { source: source, contenu: contenu });
+        // Événement global pour compter tous les clics sortants
+        fbq('trackCustom', 'Clic_Sortant', { plateforme: plateforme, source: source, contenu: contenu });
+      } catch (err) {}
+      // Laisse ~350 ms au pixel pour partir avant de quitter la page
+      e.preventDefault();
+      setTimeout(function () { location.href = url; }, 350);
+    });
+  });
+</script>
+</body>
+</html>
