@@ -94,19 +94,54 @@ src="https://www.facebook.com/tr?id=2218798865338078&ev=PageView&noscript=1"></n
   var source = p.get('utm_source') || p.get('src') || 'direct';
   var contenu = p.get('utm_content') || '';
 
+  // Mobile : on laisse le lien natif s'ouvrir (sinon l'app Spotify/Apple/Deezer/YouTube ne prend pas le relais)
+  var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+               (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+
+  function envoyer(a) {
+    if (a.dataset.envoye) return;
+    a.dataset.envoye = '1';
+    setTimeout(function () { delete a.dataset.envoye; }, 2000);
+    var plateforme = a.dataset.plateforme;
+    try {
+      // Un événement par plateforme : Clic_Spotify, Clic_Apple, Clic_Deezer, Clic_YouTube
+      fbq('trackCustom', 'Clic_' + plateforme, { source: source, contenu: contenu });
+      // Événement global pour compter tous les clics sortants
+      fbq('trackCustom', 'Clic_Sortant', { plateforme: plateforme, source: source, contenu: contenu });
+    } catch (err) {}
+  }
+
+  // Ordinateur : liens qui ouvrent l'app de bureau si elle est installée
+  var appBureau = {
+    Spotify: 'spotify:album:2ojEGlElxRUDGc8vyJLa2Z'
+  };
+
   document.querySelectorAll('.liens a').forEach(function (a) {
+    // Part dès que le doigt touche le bouton, avant l'ouverture de l'app
+    a.addEventListener('pointerdown', function () { envoyer(a); });
     a.addEventListener('click', function (e) {
-      var plateforme = a.dataset.plateforme;
-      var url = a.href;
-      try {
-        // Un événement par plateforme : Clic_Spotify, Clic_Apple, Clic_Deezer, Clic_YouTube
-        fbq('trackCustom', 'Clic_' + plateforme, { source: source, contenu: contenu });
-        // Événement global pour compter tous les clics sortants
-        fbq('trackCustom', 'Clic_Sortant', { plateforme: plateforme, source: source, contenu: contenu });
-      } catch (err) {}
-      // Laisse ~350 ms au pixel pour partir avant de quitter la page
+      envoyer(a);
+      if (mobile) return; // mobile : le lien natif ouvre l'app
+
       e.preventDefault();
-      setTimeout(function () { location.href = url; }, 350);
+      var url = a.href;
+      var app = appBureau[a.dataset.plateforme];
+      if (!app) {
+        // Pas d'app de bureau : laisse ~350 ms au pixel puis ouvre le web
+        setTimeout(function () { location.href = url; }, 350);
+        return;
+      }
+      // Essaie l'app ; si la page garde le focus après 3 s, l'app n'est pas là : on ouvre le web
+      var appOuverte = false;
+      function marquer() { appOuverte = true; }
+      window.addEventListener('blur', marquer);
+      document.addEventListener('visibilitychange', marquer);
+      location.href = app;
+      setTimeout(function () {
+        window.removeEventListener('blur', marquer);
+        document.removeEventListener('visibilitychange', marquer);
+        if (!appOuverte && document.hasFocus()) location.href = url;
+      }, 3000);
     });
   });
 </script>
