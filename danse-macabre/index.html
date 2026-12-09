@@ -79,7 +79,7 @@ src="https://www.facebook.com/tr?id=2218798865338078&ev=PageView&noscript=1"></n
   <p class="artiste">Sunthy</p>
 
   <nav class="liens">
-    <a class="principal" data-plateforme="Spotify" href="https://open.spotify.com/track/310oDKjl7MGSRAQ4oahv6C">Spotify <span class="cta">Écouter</span></a>
+    <a class="principal" data-plateforme="Spotify" href="https://open.spotify.com/track/310oDKjl7MGSRAQ4oahv6C?go=1">Spotify <span class="cta">Écouter</span></a>
     <a data-plateforme="Apple" href="https://music.apple.com/ca/song/danse-macabre/6831796222">Apple Music <span class="cta">Écouter</span></a>
     <a data-plateforme="Deezer" href="https://www.deezer.com/track/4397410691">Deezer <span class="cta">Écouter</span></a>
     <a data-plateforme="YouTube" href="https://www.youtube.com/watch?v=YFBMKj0RmI4">YouTube <span class="cta">Regarder</span></a>
@@ -123,7 +123,22 @@ src="https://www.facebook.com/tr?id=2218798865338078&ev=PageView&noscript=1"></n
     Deezer: 'deezer.android.app',
     YouTube: 'com.google.android.youtube'
   };
-  if (/Android/i.test(navigator.userAgent)) {
+  // Navigateur intégré Instagram / Facebook (DM, bio, pubs) : les liens web et intent:// y sont bloqués
+  var integre = /Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent);
+  var schemaApp = { Spotify: 'spotify:track:310oDKjl7MGSRAQ4oahv6C' };
+
+  if (integre) {
+    document.querySelectorAll('.liens a').forEach(function (a) {
+      var app = schemaApp[a.dataset.plateforme];
+      if (!app) return;
+      a.dataset.web = a.href;
+      a.href = app;
+      a.addEventListener('click', function () {
+        // Si l'app ne s'ouvre pas (pas installée), on retombe sur le web
+        setTimeout(function () { if (!document.hidden) location.href = a.dataset.web; }, 2500);
+      });
+    });
+  } else if (/Android/i.test(navigator.userAgent)) {
     document.querySelectorAll('.liens a').forEach(function (a) {
       var pkg = appAndroid[a.dataset.plateforme];
       if (!pkg) return;
