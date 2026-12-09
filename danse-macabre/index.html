@@ -68,6 +68,16 @@ src="https://www.facebook.com/tr?id=2218798865338078&ev=PageView&noscript=1"></n
     background:var(--rouge); padding:7px 12px; border-radius:4px;
   }
   .liens a.principal{border-color:var(--rouge); background:rgba(98,16,23,.6)}
+  .suivre{margin-top:26px}
+  .suivre h2{font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; opacity:.6; margin-bottom:10px}
+  .reseaux{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .reseaux a{
+    display:block; padding:11px 8px; border-radius:6px; text-decoration:none;
+    color:var(--creme); font-size:14px; font-weight:600;
+    background:rgba(11,11,12,.55); border:1px solid rgba(255,253,240,.12);
+    transition:border-color .15s, background .15s;
+  }
+  .reseaux a:hover{border-color:var(--rouge); background:rgba(46,11,15,.85)}
   footer{margin-top:28px; font-size:11px; letter-spacing:3px; opacity:.45; text-transform:uppercase}
 </style>
 </head>
@@ -84,6 +94,16 @@ src="https://www.facebook.com/tr?id=2218798865338078&ev=PageView&noscript=1"></n
     <a data-plateforme="Deezer" href="https://www.deezer.com/track/4397410691">Deezer <span class="cta">Écouter</span></a>
     <a data-plateforme="YouTube" href="https://www.youtube.com/watch?v=YFBMKj0RmI4">YouTube <span class="cta">Regarder</span></a>
   </nav>
+
+  <section class="suivre">
+    <h2>Suivre Sunthy</h2>
+    <nav class="reseaux">
+      <a data-reseau="Instagram" href="https://instagram.com/_sunthy_">Instagram</a>
+      <a data-reseau="TikTok" href="https://tiktok.com/@__sunthy__">TikTok</a>
+      <a data-reseau="YouTube" href="https://youtube.com/@sunthy_Off">YouTube</a>
+      <a data-reseau="Facebook" href="https://facebook.com/sunthy.musique">Facebook</a>
+    </nav>
+  </section>
 
   <footer>MISÉ Records</footer>
 </main>
@@ -184,6 +204,16 @@ src="https://www.facebook.com/tr?id=2218798865338078&ev=PageView&noscript=1"></n
         document.removeEventListener('visibilitychange', marquer);
         if (!appOuverte && document.hasFocus()) location.href = url;
       }, 3000);
+    });
+  });
+
+  // Réseaux : un événement par clic (Clic_Reseau, paramètre reseau)
+  document.querySelectorAll('.reseaux a').forEach(function (a) {
+    a.addEventListener('pointerdown', function () {
+      if (a.dataset.envoye) return;
+      a.dataset.envoye = '1';
+      setTimeout(function () { delete a.dataset.envoye; }, 2000);
+      try { fbq('trackCustom', 'Clic_Reseau', { reseau: a.dataset.reseau, source: source, contenu: contenu }); } catch (err) {}
     });
   });
 </script>
