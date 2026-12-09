@@ -127,7 +127,11 @@ src="https://www.facebook.com/tr?id=2218798865338078&ev=PageView&noscript=1"></n
   // Sur iPhone, le lien https normal ouvre déjà l'app : on n'y touche pas.
   var android = /Android/i.test(navigator.userAgent);
   var integreAndroid = android && /Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent);
-  var schemaApp = { Spotify: 'spotify:track:310oDKjl7MGSRAQ4oahv6C' };
+  var schemaApp = {
+    Spotify: 'spotify:track:310oDKjl7MGSRAQ4oahv6C',
+    YouTube: 'vnd.youtube:YFBMKj0RmI4',
+    Deezer: 'deezer://www.deezer.com/track/4397410691'
+  };
 
   if (integreAndroid) {
     document.querySelectorAll('.liens a').forEach(function (a) {
