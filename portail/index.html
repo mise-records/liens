@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>MISÉ Records - Espace artiste</title>
+<style>html,body{margin:0;background:#2a0c10;color:#fffdf0;font:16px/1.5 system-ui,sans-serif}.att{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;text-align:center;padding:24px}.att a{color:#fffdf0}</style>
+</head>
+<body>
+<div class="att" id="att"><p>Chargement de ton espace…</p></div>
+<script>
+/* Coquille du portail MISÉ Records : la page vient du script Apps Script, mais sans passer par les comptes Google du navigateur. */
+(function () {
+  var EXEC = 'https://script.google.com/macros/s/AKfycbzZYZhzy2GCF25q562CAOs4Alnr5ePmA-pgrTF9V_X7Gy2wXt-7PycqO4d_n_AWJ4Pq/exec';
+  var q = location.search.replace(/^\?/, '');
+  if (/(^|&)ics=1(&|$)/.test(q)) { location.replace(EXEC + '?' + q); return; }
+  var att = document.getElementById('att');
+  function erreur(m) {
+    att.innerHTML = '<p>Ton espace ne s\'ouvre pas pour l\'instant.</p><p><a href="' + EXEC + (q ? '?' + q : '') + '">Essayer l\'adresse de secours</a></p><p style="opacity:.7">' + m + '</p>';
+  }
+  var SHIM = '<script>(function(){var EXEC=' + JSON.stringify(EXEC) + ';function mk(s,f,u){return new Proxy({},{get:function(t,k){' +
+    'if(k==="withSuccessHandler")return function(h){return mk(h,f,u)};if(k==="withFailureHandler")return function(h){return mk(s,h,u)};if(k==="withUserObject")return function(o){return mk(s,f,o)};' +
+    'return function(){var a=[].slice.call(arguments);fetch(EXEC,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:k,args:a})})' +
+    '.then(function(r){return r.json()}).then(function(j){if(j&&j.ok){if(s)s(j.r,u)}else{var e=new Error(j&&j.e?j.e:"Erreur");if(f)f(e,u)}}).catch(function(e){if(f)f(new Error("Connexion impossible. Réessaie."),u)})}}})}' +
+    'window.google={script:{run:mk(null,null,null),host:{close:function(){}}}}})();<\/script>';
+  fetch(EXEC + '?f=json' + (q ? '&' + q : ''), { credentials: 'omit' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (j) {
+      if (!j || !j.h) throw new Error('page vide');
+      var h = String(j.h).replace(/<head>/i, '<head>' + SHIM);
+      document.open(); document.write(h); document.close();
+      if (j.t) document.title = j.t;
+    })
+    .catch(function (e) { erreur(String(e && e.message || e)); });
+})();
+</script>
+</body>
+</html>
